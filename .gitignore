@@ -1,0 +1,10 @@
+node_modules
+.next
+.env*
+*.log
+
+.cache
+.npm
+*.tsbuildinfo
+
+PRIVATE-INVITATION.txt

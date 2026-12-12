@@ -1,0 +1,144 @@
+@import "tailwindcss" source(none);
+@source './**/*.tsx';
+@source '../components/**/*.tsx';
+:root {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  --edge: #ffffff1a;
+  --muted: #abb8d0;
+}
+body {
+  background: #060a16;
+  color: #f8faff;
+  font-family: "Inter Variable", sans-serif;
+}
+.wrap {
+  width: min(86%, 1230px);
+  margin: auto;
+}
+.primary {
+  background: linear-gradient(110deg, #247cff, #3657ff);
+  border: 1px solid #688aff88;
+  box-shadow:
+    0 4px 25px #1259ff30,
+    inset 0 1px #ffffff20;
+  color: white;
+}
+.outline-btn {
+  background: #111a2caa;
+  border: 1px solid #ffffff30;
+  backdrop-filter: blur(10px);
+}
+p {
+  line-height: 1.7;
+  color: var(--muted);
+  margin-top: 10px;
+}
+h2 {
+  text-align: center;
+  font-size: clamp(28px, 2.45vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin-bottom: 30px;
+}
+.panel,
+details {
+  background: #0e1526;
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  padding: 28px;
+  overflow-wrap: anywhere;
+}
+dialog {
+  margin: auto;
+  color: white;
+  width: min(92%, 450px);
+}
+dialog::backdrop {
+  background: #000b;
+  backdrop-filter: blur(6px);
+}
+h3 {
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+details {
+  padding: 20px 26px;
+  margin: 12px auto;
+  max-width: 820px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+details[open] svg {
+  rotate: 180deg;
+}
+small {
+  color: #71bcff;
+  font-weight: 750;
+}
+.auth {
+  min-height: calc(100svh - 82px);
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(#060a1666, #060a16),
+    url(/sky.webp) center/cover;
+  padding: 35px 0;
+}
+.auth form {
+  background: #0c1426f2;
+  backdrop-filter: blur(12px);
+  width: min(92vw, 440px);
+  padding: 34px;
+}
+label {
+  display: block;
+  font-weight: 650;
+  font-size: 14px;
+}
+input:not([type="checkbox"]),
+select {
+  display: block;
+  width: 100%;
+  background: #060b18;
+  padding: 13px;
+  border: 1px solid #ffffff26;
+  border-radius: 10px;
+  margin-top: 7px;
+}
+input:focus {
+  outline: 2px solid #389bff;
+}
+.auth a {
+  color: #73bdff;
+}
+.auth h2 {
+  text-align: left;
+  margin: 0;
+}
+.workspace {
+  min-height: 80vh;
+  padding: 65px 0;
+}
+.workspace h2 {
+  text-align: left;
+}
+.workspace section {
+  margin-bottom: 18px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.row > * {
+  min-width: 0;
+}
