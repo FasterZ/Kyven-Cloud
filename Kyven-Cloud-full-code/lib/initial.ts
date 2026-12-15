@@ -1,0 +1,235 @@
+import { content } from "./content";
+const art = (name: string) => `/artwork/${name}.webp`;
+const link = (label: string, href: string, subtitle = "") => ({
+  label,
+  href,
+  subtitle,
+});
+const item = (title: string, body: string) => ({ title, body });
+const section = (
+  kind: string,
+  badge: string,
+  title: string,
+  highlight: string,
+  description: string,
+  items: ReturnType<typeof item>[] = [],
+  visible = true,
+  button = "",
+  href = "/register",
+) => ({
+  kind,
+  visible,
+  badge,
+  title,
+  highlight,
+  description,
+  items,
+  button,
+  href,
+});
+export const initial = content.parse({
+  branding: {
+    brand: "Kyven Cloud",
+    logo: "/icon.svg",
+    primary: "#3b82f6",
+    accent: "#22d3ee",
+    seoTitle: "Kyven Cloud — Game & Cloud Hosting",
+    seoDescription:
+      "Explore Minecraft, Discord bot and VPS hosting with Kyven Cloud.",
+    announcement: "",
+    coupon: "",
+    footer: "Game and cloud hosting for communities, creators and developers.",
+  },
+  header: {
+    home: "Home",
+    client: "Client Area",
+    support: "Support",
+    supportLink: "#faq",
+    themeToggle: true,
+    currencySelector: true,
+    defaultCurrency: "INR",
+    register: "Create account",
+  },
+  navigation:[
+  {label:'Minecraft',links:[link('Budget','/p/budget','Affordable plans'),link('Power','/p/power','High performance'),link('Proxy Server','/p/proxy','Minecraft network routing')]},
+  {label:'Services',links:[link('VPS Servers','#service-vps','Virtual private servers'),link('Dedicated Servers','/p/dedicated','Bare metal, full control'),link('VDS Servers','/p/vds','Dedicated virtual resources'),link('RDP Hosting','/p/rdp','Remote desktops'),link('Bot Hosting','#service-bot','Discord bots and applications'),link('Web Hosting','/p/web','Hosting for websites')]},
+  {label:'Games',links:[link('Minecraft Hosting','#service-minecraft','Java & Bedrock'),link('Palworld Hosting','/p/palworld','Survival & multiplayer'),link('ARK Survival Hosting','/p/ark','Dinos, mods & tribes'),link('Hytale Hosting','/p/hytale','Adventure & mods')]},
+  {label:'Company',links:[link('About Us','#about','Our mission and team'),link('Infrastructure','#features','How our hosting works'),link('Discord Support','/p/discord','Community support information'),link('Partners','/p/partners','Creators and communities'),link('Contact Us','/p/contact','Get help with your account'),link('Terms and Conditions','/p/terms','Preview usage'),link('Privacy Policy','/p/privacy','How the preview handles data')]}
+  ],
+  pages:[['budget','Minecraft Budget','A starting point for small survival worlds and casual multiplayer. Pricing and resources have not been announced.','minecraft'],['power','Minecraft Power','For larger communities and modded Minecraft worlds. Plan specifications are not yet published.','minecraft'],['proxy','Proxy Server','A proxy routes players across multiple Minecraft servers. Proxy hosting is not offered at launch.','minecraft'],['dedicated','Dedicated Servers','A dedicated machine gives a single customer use of the physical hardware. This option is outside our initial lineup.','vps'],['vds','VDS Servers','A VDS is designed for workloads that need dedicated virtual resources. This option is outside our initial lineup.','vps'],['rdp','RDP Hosting','Remote desktops provide access to a graphical desktop over the internet. We are not offering remote desktops at launch.','vps'],['web','Web Hosting','Managed website hosting is not included in our initial lineup. Explore VPS hosting for self-managed workloads.','vps'],['palworld','Palworld Hosting','Palworld is featured in our game showcase. We are not accepting Palworld server orders.','palworld'],['ark','ARK Survival Hosting','ARK is featured in our game showcase. We are not accepting ARK server orders.','ark'],['hytale','Hytale Hosting','Hytale is featured in our game showcase. We are not accepting Hytale server orders.','hytale'],['discord','Discord Support','Our official Discord invitation is not published yet. Never send passwords or authenticator codes to anyone claiming to offer support.','bot'],['partners','Partners','Partnership applications are not open during the preview.'],['contact','Contact Us','Our public contact channels are not open during the preview. Check the frequently asked questions for help with your account.'],['terms','Preview terms','This development preview is for evaluation only. No hosting orders or payments are accepted. Use disposable test data. Commercial service terms have not been issued.'],['privacy','Preview privacy notice','The preview stores your submitted name and email, password hash, hosting interests, account events and session information in a temporary PostgreSQL database. Staff with directory access can see registered customer names and emails. Sign-in uses cookies. Use disposable test data only. This is not the final commercial policy.']].map(([slug,title,description,pic])=>({slug,title,description,body:'',seoTitle:'',badge:'Kyven Cloud · Pre-launch',showImage:!!pic,image:pic?art(pic):'/sky.webp',published:true,button:['contact','discord'].includes(slug)?'View FAQs':'Explore hosting',href:['contact','discord'].includes(slug)?'#faq':'#services'})),
+  hero: {
+    badge: "PREMIUM GAME & CLOUD HOSTING",
+    heading: "Game & Cloud Hosting for",
+    highlight: "High Performance",
+    ending: "Communities",
+    description:
+      "Kyven Cloud brings Minecraft, Discord bot and VPS hosting together in one place. Choose a service for your community and let our team handle setup.",
+    button: "View supported games",
+    href: "#services",
+    note: "Personal setup, secure access, and support for your community.",
+    animate: true,
+    benefits: [
+      "Minecraft server hosting",
+      "Virtual private servers",
+      "Discord bot hosting",
+      "Personal server setup",
+    ].map((label) => ({ label })),
+  },
+  spotlight: [
+    ["Minecraft", "minecraft", "#22c55e"],
+    ["Hytale", "hytale", "#3b82f6"],
+    ["Palworld", "palworld", "#f59e0b"],
+    ["VPS Hosting", "vps", "#06b6d4"],
+    ["ARK", "ark", "#60a5fa"],
+    ["Bot Hosting", "bot", "#3b82f6"],
+  ].map(([label, i, color]) => ({ label, image: art(i), color })),
+  stats: [
+    ["Minecraft", "Game hosting"],
+    ["Discord", "Bot hosting"],
+    ["VPS", "Cloud hosting"],
+    ["Manual", "Server setup"],
+  ].map(([value, label]) => ({ value, label })),
+  categories: [
+    [
+      "Minecraft",
+      "Games",
+      "minecraft",
+      "#22c55e",
+      "Build a survival world for friends or bring a modded community together.",
+    ],
+    [
+      "VPS",
+      "Cloud",
+      "vps",
+      "#38bdf8",
+      "Run apps and development environments on your own virtual private server.",
+    ],
+    [
+      "Discord Bot",
+      "Cloud",
+      "bot",
+      "#818cf8",
+      "Give your community bot a home for moderation, games and custom commands.",
+    ],
+  ].map(([name, group, slug, color, summary]) => ({
+    name,
+    group,
+    slug,
+    color,
+    summary,
+    image: art(slug),
+    published: true,
+    BDT: "",
+    INR: "",
+    USD: "",
+  })),
+  catalog: {
+    all: "All",
+    search: "Search services",
+    empty: "No services match your search.",
+    from: "From",
+    period: "/mo",
+    details: "Learn more",
+    note: "Ordering is not open yet. Save your hosting interests in your account.",
+    action: "Go to client area",
+  },
+  sections: [
+    section(
+      "features",
+      "Premium Services",
+      "Advanced Technology,",
+      "Superior Experience",
+      "Explore how Kyven Cloud separates account security, service setup and server controls.",
+      [
+        item(
+          "Personal setup",
+          "Our team handles each server assignment individually.",
+        ),
+        item(
+          "Separate server panel",
+          "Server controls stay in a dedicated panel, separate from billing.",
+        ),
+        item(
+          "Account security",
+          "Sign out and revoke your session directly from your account.",
+        ),
+        item(
+          "One client area",
+          "Keep your hosting preferences and account activity together.",
+        ),
+      ],
+    ),
+    section(
+      "services",
+      "Our Services",
+      "Choose Your",
+      "Hosting Plan",
+      "Explore game and cloud services. We’re preparing for launch; ordering is not yet available.",
+    ),
+    section(
+      "steps",
+      "How It Works",
+      "Live in",
+      "Three Simple Steps",
+      "Server access is always assigned by a team member.",
+      [
+        item("Choose your plan", "Pick the service that fits your community."),
+        item(
+          "Payment review",
+          "Our team verifies your transaction before setup.",
+        ),
+        item(
+          "Manage & play",
+          "Open your assigned server in its dedicated control panel.",
+        ),
+      ],
+    ),
+    section(
+      "locations",
+      "Global Network",
+      "Global Presence,",
+      "Local Performance",
+      "",
+      [],
+      false,
+    ),
+    section(
+      "about",
+      "Enterprise Infrastructure",
+      "About",
+      "Kyven Cloud",
+      "We are building a home for gaming communities and developers, with one client area for your account and separate panels for your servers.",
+    ),
+    section("reviews", "Testimonials", "What Our", "Users Say", "", [], false),
+    section("faq", "FAQ", "Common", "Questions", "", [
+      item(
+        "Can I order a server today?",
+        "Not yet. Register and save your hosting interests in the client area.",
+      ),
+      item(
+        "How fast is my server set up?",
+        "A team member will assign your service manually after verified payment.",
+      ),
+      item(
+        "Where will I manage my server?",
+        "You will receive a separate control panel link with your service.",
+      ),
+    ]),
+    section(
+      "cta",
+      "Get started",
+      "Ready to",
+      "Get Started?",
+      "Save the services you’re interested in before launch.",
+      [],
+      true,
+      "Create account",
+    ),
+  ],
+  footerLinks: [
+    link("Hosting", "#services"),
+    link("About Us", "#about"),
+    link("FAQ", "#faq"),
+    link("Client Area", "/account"),
+  ],
+});
